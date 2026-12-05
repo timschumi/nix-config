@@ -23,5 +23,10 @@ in
         pkg-config
       ];
     };
+
+    # FIXME: Remove.
+    nixpkgs.config.permittedInsecurePackages = [
+      "clion-2026.2.4.1"
+    ];
   };
 }

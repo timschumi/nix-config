@@ -17,7 +17,8 @@ in
   config = mkIf (elem role config.extra.user."${user}".roles) {
     home-manager.users."${user}" = {
       home.packages = with pkgs; [
-        jetbrains.rider
+        # FIXME: Currently unmaintained and marked insecure.
+        #jetbrains.rider
         msbuild
       ];
     };
