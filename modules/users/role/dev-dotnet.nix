@@ -18,7 +18,7 @@ in
     home-manager.users."${user}" = {
       home.packages = with pkgs; [
         # FIXME: Currently unmaintained and marked insecure.
-        #jetbrains.rider
+        #rider
         msbuild
       ];
     };
