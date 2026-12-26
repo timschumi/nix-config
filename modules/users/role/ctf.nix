@@ -29,14 +29,14 @@ in
         with pkgs;
         [
           aflplusplus
-          # FIXME: angr broken.
-          #angr-management
+          # FIXME: Broken due to angr.
+          (brokenOn true angr-management)
           apktool
           ascii
-          avalonia-ilspy
           bettercap
           binaryninja-personal
-          binwalk
+          # FIXME: Broken due to uefi-firmware-parser.
+          (brokenOn true binwalk)
           biodiff
           bkcrack
           burpsuite
@@ -62,7 +62,8 @@ in
           ettercap
           exiftool
           exploitdb
-          ffmpeg-full
+          # FIXME: Upgrade to ffmpeg-full again.
+          ffmpeg
           flashrom
           freerdp
           frida-tools
@@ -77,7 +78,8 @@ in
               # FIXME: Broken due to Ghidra upgrade.
               (brokenOn true ghidra-firmware-utils)
               ghidra-golanganalyzerextension
-              ghidraninja-ghidra-scripts
+              # FIXME: Broken due to binwalk.
+              (brokenOn true ghidraninja-ghidra-scripts)
               kaiju
               ret-sync
               # FIXME: Broken due to Ghidra upgrade.
@@ -110,8 +112,8 @@ in
           proxychains-ng
           (python3.withPackages (
             p: with p; [
-              # FIXME: angr broken.
-              #angr
+              # FIXME: Broken due to dependencies.
+              (brokenOn true angr)
               ropper
               standard-telnetlib
             ]
@@ -159,7 +161,8 @@ in
             # Something, something, "heat death of the universe".
             chromium
             # Something, something, "heat death of the universe" (via electron).
-            drawio
+            # FIXME: Broken due to npm-lockfile-fix.
+            (brokenOn true drawio)
             # Conflicts with itself for whatever reason.
             file
           ]
