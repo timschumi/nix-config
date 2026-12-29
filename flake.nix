@@ -2,10 +2,18 @@
   inputs = {
     flake-utils = {
       url = "github:numtide/flake-utils";
+      inputs = {
+        systems.follows = "systems";
+      };
     };
 
     nixpkgs = {
       url = "github:NixOS/nixpkgs/nixos-unstable";
+    };
+
+    systems = {
+      url = "path:./flake.systems.nix";
+      flake = false;
     };
 
     treefmt-nix = {
