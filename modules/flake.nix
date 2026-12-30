@@ -11,7 +11,11 @@
         description = ''
           The per-system outputs of the flake
         '';
-        type = lib.types.listOf (lib.types.functionTo (lib.types.attrsOf lib.types.anything));
+
+        # FIXME: Either of the following breaks:
+        #type = lib.types.listOf (lib.types.functionTo (lib.types.attrsOf lib.types.anything));
+        #type = lib.types.listOf lib.types.anything;
+        type = lib.types.anything;
       };
       top = lib.mkOption {
         description = ''
@@ -22,23 +26,9 @@
     };
   };
 
-  config =
-    let
-      inherit (builtins) listToAttrs map;
-      inherit (lib) attrsToList concatMap recursiveUpdate;
-
-      # Yields a list of { system = "x86_64-linux"; name = "formatter"; value = <value>; } entries from a single perSystem function.
-      evaluateOnePerSystem =
-        ps:
-        concatMap (system: map (pse: { inherit system; } // pse) (attrsToList (ps system))) config.systems;
-      # Yields the same, but for all given perSystem functions.
-      evaluateMultiplePerSystem = concatMap evaluateOnePerSystem;
-      # A merge of all given perSystem entries in the expected format.
-      mergePerSystem = lib.foldl' (
-        acc: x: recursiveUpdate acc { "${x.name}"."${x.system}" = x.value; }
-      ) { };
-    in
-    {
-      flake.top = mergePerSystem (evaluateMultiplePerSystem config.flake.perSystem);
-    };
+  config = let
+    inherit (builtins) head;
+  in {
+    flake.top = inputs.flake-utils.lib.eachSystem config.systems (head config.flake.perSystem);
+  };
 }
